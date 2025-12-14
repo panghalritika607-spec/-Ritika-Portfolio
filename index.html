@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="root-container">
+        <div class="welcome-title">Welcome To My Portfolio</div>
+        <div class="name-line">Rittika Panghal<span class="cursor"></span></div>
+        <div class="role"> web development</div>
+         <div class="location">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path
+                    d="M12 2C8.14 2 5 5.14 5 9C5 13.25 10.27 20.14 11.42 21.57C11.74 21.96 12.26 21.96 12.58 21.57C13.73 20.14 19 13.25 19 9C19 5.14 15.86 2 12 2ZM12 
+                    11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" />
+            </svg>
+            <span>India</span>
+        </div>
+
+        <div class="social-links">
+            <a href="https://github.com/panghalritika607-spec" target="_blank" class="icon-btn"><i class="fab fa-github
+                "></i></a>
+            <a href="https://www.linkedin.com/in/rittika-panghal-58454325a" target="_blank" class="icon-btn"> <i
+                    class="fab fa-linkedin"></i> </a>
+            <a href="img/Ritika Panghal.pdf" target="_blank" class="icon-btn">CV</a>
+        </div>
+
+        <button class="next-btn" onclick="window.location.href='about.html'">→</button>
+    </div>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            var nextBtn = document.querySelector('.next-btn');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    window.location.href = 'about.html';
+                });
+                nextBtn.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                });
+            }
+            var nameEl = document.querySelector('.name-line');
+
+            if (nameEl) {
+                var computed = window.getComputedStyle(nameEl);
+                if (computed.getPropertyValue('width') === '0px') {
+                    var fullText = nameEl.textContent.trim();
+                    nameEl.textContent = '';
+                    var i = 0;
+                    var speed = 120;
+                    var typer = setInterval(function () {
+                        if (i < fullText.length) {
+                            nameEl.textContent += fullText.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(typer);
+                        }
+                    }, speed);
+                }
+            }
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects — Select (limit 2)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="projects-container" role="region" aria-label="Projects area">
+    <div class="bg-layer" aria-hidden="true"></div>
+
+    <div class="nav">
+      <a id="nav-left" class="nav-btn" href="skills.html" aria-label="Skills">‹</a>
+      <a id="nav-right" class="nav-btn" href="contact.html" aria-label="Contact">›</a>
+    </div>
+
+    <header class="proj-head">
+      <h1 class="title">My Projects <span class="badge">4</span></h1>
+    </header>
+
+    <main class="grid" id="grid" aria-live="polite">
+      <article class="card" data-id="1" tabindex="0" role="button" aria-pressed="false">
+        <img class="thumb" src="img/img2.png" alt="Tech Portfolio">
+        <h3 class="card-title">Onyxbysplendor</h3>
+        <p class="card-desc">Splendor Group is a prominent real estate developer that has significantly shaped urban living in India. </p>
+        <div class="card-actions">
+          <a class="btn" href="https://onyxbysplendor.com">Visit</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="2" tabindex="0" role="button" aria-pressed="false">
+        <img class="thumb" src="img/img3.png" alt="Project 2">
+        <h3 class="card-title">Argogroup</h3>
+        <p class="card-desc">Empowering Growth, Excellence & Innovation</p>
+        <div class="card-actions">
+          <a class="btn" href="https://www.argogroup.in/">Visit</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="3" tabindex="0" role="button" aria-pressed="false">
+        <img class="thumb" src="img/img1.png" alt="Project 3">
+        <h3 class="card-title">Ranext</h3>
+        <p class="card-desc">RANext is a futuristic Fibre Infrastructure solutions provider, specializing in best-in-class Neutral Network Infrastructure (NNI) for Residential, Retail, and Commercial complexes via FTTx networks. </p>
+        <div class="card-actions">
+          <a class="btn" href="https://ranext.in">Visit</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="4" tabindex="0" role="button" aria-pressed="false">
+        <img class="thumb" src="img/img4.png" alt="Project 4">
+        <h3 class="card-title">Sequent-tech</h3>
+        <p class="card-desc">Sequent has aligned technology with business initiatives, innovating processes, products, and solutions that drive customer success, career growth, better sleep, well-being, happiness, and measurable business outcomes worldwide impact.</p>
+        <div class="card-actions">
+          <a class="btn" href="https://sequent-tech.com/ ">Visit</a>
+        </div>
+      </article>
+      
+    </main>
+    <div id="msg" class="sr-only" aria-live="polite" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      const MAX_ALLOWED = 2;
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const msgEl = document.getElementById('msg');
+
+      function getSelected() {
+        return cards.filter(c => c.classList.contains('selected'));
+      }
+
+      function setMessage(text) {
+        msgEl.textContent = text;
+        showToast(text);
+      }
+
+    
+      function showToast(text) {
+        let toast = document.getElementById('toast-limit');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'toast-limit';
+          toast.style.position = 'fixed';
+          toast.style.right = '18px';
+          toast.style.bottom = '18px';
+          toast.style.padding = '10px 14px';
+          toast.style.background = 'rgba(0,0,0,0.7)';
+          toast.style.color = '#fff';
+          toast.style.borderRadius = '8px';
+          toast.style.zIndex = '9999';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = text;
+        toast.style.opacity = '1';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toast.style.opacity = '0'; }, 1600);
+      }
+
+      // toggle selection on click or Enter/Space key
+      function toggleCard(card) {
+        const isSelected = card.classList.contains('selected');
+        if (isSelected) {
+          card.classList.remove('selected');
+          card.setAttribute('aria-pressed', 'false');
+          setMessage('Card deselected');
+          return;
+        }
+
+        const selectedNow = getSelected();
+        if (selectedNow.length >= MAX_ALLOWED) {
+          setMessage('आप केवल दो ही प्रोजेक्ट चुन सकते हैं।');
+          return;
+        }
+
+        card.classList.add('selected');
+        card.setAttribute('aria-pressed', 'true');
+        setMessage('Card selected');
+      }
+      cards.forEach(card => {
+        card.addEventListener('click', (ev) => {
+          if (ev.target.closest('a')) return;
+          toggleCard(card);
+        });
+        card.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            if (document.activeElement && document.activeElement.tagName === 'A') return;
+            toggleCard(card);
+          }
+        });
+      });
+
+      window.getSelectedProjects = function () {
+        return getSelected().map(c => c.dataset.id);
+      };
+    })();
+  </script>
+</body>
+</html>

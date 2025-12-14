@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Rittika Panghal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="about-wrap">
+    <section class="about-card">
+        <div class="carousel-controls">
+            <button class="arrow-btn left" id="btn-prev" aria-label="Go to Home">‹</button>
+            <button class="arrow-btn right" id="btn-skills" aria-label="Go to Skills">›</button>
+        </div>
+      
+        <h1>About Me</h1>
+
+        <p>
+            I am a passionate Web Developer dedicated to crafting responsive, user-friendly web applications. With a strong focus on creating seamless digital experiences, I continuously enhance my skills and apply innovative techniques to address real-world challenges. My goal is to deliver high-quality, efficient solutions that not only meet but exceed user expectations, ensuring an engaging and functional experience.
+        </p>
+
+        <p>
+            I am committed to staying up-to-date with the latest industry trends and best practices, always striving to improve and innovate in my projects.
+        </p>
+
+    </section>
+</main>
+
+<script >
+   document.addEventListener('DOMContentLoaded', () => {
+    const prevBtn = document.getElementById('btn-prev');
+    const skillsBtn = document.getElementById('btn-skills');
+
+    const homeUrl = 'index.html';        
+    const skillsUrl = 'skills.html'; 
+
+    if(prevBtn) prevBtn.addEventListener('click', () => { window.location.href = homeUrl; });
+    if(skillsBtn) skillsBtn.addEventListener('click', () => { window.location.href = skillsUrl; });
+    document.addEventListener('keydown', e => {
+        if(e.key === 'ArrowLeft') window.location.href = homeUrl;
+        if(e.key === 'ArrowRight') window.location.href = skillsUrl;
+    });
+    [prevBtn, skillsBtn].forEach(btn => {
+        if(!btn) return;
+        btn.addEventListener('keydown', ev => {
+            if(ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); btn.click(); }
+        });
+    });
+});
+</script>
+</body>
+</html>
